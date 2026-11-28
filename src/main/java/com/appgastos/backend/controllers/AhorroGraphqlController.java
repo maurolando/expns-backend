@@ -46,6 +46,19 @@ public class AhorroGraphqlController {
     }
 
     @MutationMapping
+    public Ahorro updateAhorro(
+            @Argument Long id,
+            @Argument Double monto,
+            @Argument String fecha,
+            @Argument Long personaId,
+            @Argument String descripcion,
+            @Argument String formaPago) {
+        // La fecha viaja como String: null significa "no la cambies", no "hoy".
+        LocalDate parsedFecha = fecha != null ? LocalDate.parse(fecha) : null;
+        return ahorroService.updateAhorro(id, monto, parsedFecha, personaId, descripcion, formaPago);
+    }
+
+    @MutationMapping
     public boolean deleteAhorro(@Argument Long id) {
         try {
             ahorroService.deleteAhorro(id);
