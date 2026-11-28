@@ -34,7 +34,7 @@ public class IngresoService {
                 .toList();
     }
 
-    public Ingreso createIngreso(Double monto, LocalDate fecha, Long categoriaId, Long personaId, Boolean recurrent) {
+    public Ingreso createIngreso(Double monto, LocalDate fecha, Long categoriaId, Long personaId, Boolean recurrent, String formaPago) {
         Persona persona = personaId != null ? personaRepository.findByIdAndHogar(personaId, HogarActual.get()).orElse(null) : null;
         Categoria categoria = categoriaId != null ? categoriaRepository.findByIdAndHogar(categoriaId, HogarActual.get()).orElse(null) : null;
 
@@ -44,6 +44,7 @@ public class IngresoService {
         ingreso.setCategoria(categoria);
         ingreso.setPersona(persona);
         ingreso.setRecurrent(recurrent != null && recurrent);
+        ingreso.setFormaPago(formaPago);
         ingreso.setHogar(HogarActual.get());
 
         return ingresoRepository.save(ingreso);
@@ -54,7 +55,7 @@ public class IngresoService {
      * un solo campo sin que el cliente tenga que reenviar el ingreso entero.
      */
     public Ingreso updateIngreso(Long id, Double monto, LocalDate fecha, Long categoriaId,
-            Long personaId, Boolean recurrent) {
+            Long personaId, Boolean recurrent, String formaPago) {
         Ingreso ingreso = ingresoRepository.findByIdAndHogar(id, HogarActual.get())
                 .orElseThrow(() -> new ValidacionException("El ingreso no existe o ya fue borrado."));
 
@@ -63,6 +64,7 @@ public class IngresoService {
         if (categoriaId != null) categoriaRepository.findByIdAndHogar(categoriaId, HogarActual.get()).ifPresent(ingreso::setCategoria);
         if (personaId != null) personaRepository.findByIdAndHogar(personaId, HogarActual.get()).ifPresent(ingreso::setPersona);
         if (recurrent != null) ingreso.setRecurrent(recurrent);
+        if (formaPago != null) ingreso.setFormaPago(formaPago);
 
         return ingresoRepository.save(ingreso);
     }

@@ -68,10 +68,10 @@ class IngresoServiceTest {
     @DisplayName("editar un ingreso cambia solo los campos que se mandan")
     void edicionParcial() {
         Ingreso original = service.createIngreso(
-                5_000_000.0, LocalDate.of(2026, 10, 3), sueldo.getId(), mauro.getId(), false);
+                5_000_000.0, LocalDate.of(2026, 10, 3), sueldo.getId(), mauro.getId(), false, null);
 
         Ingreso editado = service.updateIngreso(
-                original.getId(), 6_000_000.0, null, null, null, null);
+                original.getId(), 6_000_000.0, null, null, null, null, null);
 
         assertThat(editado.getMonto()).isEqualTo(6_000_000.0);
         assertThat(editado.getFecha()).isEqualTo(LocalDate.of(2026, 10, 3));
@@ -84,22 +84,23 @@ class IngresoServiceTest {
     @DisplayName("editar un ingreso permite cambiar la categoria y la persona")
     void edicionDeCategoriaYPersona() {
         Ingreso original = service.createIngreso(
-                5_000_000.0, LocalDate.of(2026, 10, 3), sueldo.getId(), mauro.getId(), false);
+                5_000_000.0, LocalDate.of(2026, 10, 3), sueldo.getId(), mauro.getId(), false, null);
 
         Ingreso editado = service.updateIngreso(original.getId(), null, LocalDate.of(2026, 10, 20),
-                alquilerCochera.getId(), daiana.getId(), true);
+                alquilerCochera.getId(), daiana.getId(), true, "Transferencia");
 
         assertThat(editado.getMonto()).isEqualTo(5_000_000.0);
         assertThat(editado.getFecha()).isEqualTo(LocalDate.of(2026, 10, 20));
         assertThat(editado.getCategoria().getId()).isEqualTo(alquilerCochera.getId());
         assertThat(editado.getPersona().getId()).isEqualTo(daiana.getId());
         assertThat(editado.getRecurrent()).isTrue();
+        assertThat(editado.getFormaPago()).isEqualTo("Transferencia");
     }
 
     @Test
     @DisplayName("editar un ingreso que no existe avisa con un mensaje mostrable")
     void edicionDeInexistente() {
-        assertThatThrownBy(() -> service.updateIngreso(999_999L, 1.0, null, null, null, null))
+        assertThatThrownBy(() -> service.updateIngreso(999_999L, 1.0, null, null, null, null, null))
                 .isInstanceOf(ValidacionException.class)
                 .hasMessageContaining("no");
     }
@@ -108,7 +109,7 @@ class IngresoServiceTest {
     @DisplayName("borrar un ingreso lo saca de la base")
     void borrado() {
         Ingreso ingreso = service.createIngreso(
-                5_000_000.0, LocalDate.of(2026, 10, 3), sueldo.getId(), mauro.getId(), false);
+                5_000_000.0, LocalDate.of(2026, 10, 3), sueldo.getId(), mauro.getId(), false, null);
 
         boolean borrado = service.deleteIngreso(ingreso.getId());
 

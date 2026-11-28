@@ -35,10 +35,11 @@ public class IngresoGraphqlController {
             @Argument String fecha,
             @Argument Long categoriaId,
             @Argument Long personaId,
-            @Argument Boolean recurrent) {
+            @Argument Boolean recurrent,
+            @Argument String formaPago) {
         try {
             LocalDate parsedFecha = fecha != null ? LocalDate.parse(fecha) : LocalDate.now();
-            return ingresoService.createIngreso(monto, parsedFecha, categoriaId, personaId, recurrent);
+            return ingresoService.createIngreso(monto, parsedFecha, categoriaId, personaId, recurrent, formaPago);
         } catch (Exception e) {
             System.err.println("Error en createIngreso: " + e.getMessage());
             throw new RuntimeException(e);
@@ -52,10 +53,11 @@ public class IngresoGraphqlController {
             @Argument String fecha,
             @Argument Long categoriaId,
             @Argument Long personaId,
-            @Argument Boolean recurrent) {
+            @Argument Boolean recurrent,
+            @Argument String formaPago) {
         // La fecha viaja como String: null significa "no la cambies", no "hoy".
         LocalDate parsedFecha = fecha != null ? LocalDate.parse(fecha) : null;
-        return ingresoService.updateIngreso(id, monto, parsedFecha, categoriaId, personaId, recurrent);
+        return ingresoService.updateIngreso(id, monto, parsedFecha, categoriaId, personaId, recurrent, formaPago);
     }
 
     @MutationMapping

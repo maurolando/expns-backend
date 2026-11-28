@@ -71,6 +71,7 @@ type Ingreso {
     categoria: Categoria
     recurrent: Boolean
     persona: Persona
+    formaPago: String
 }
 
 type LastRecordsDates {
@@ -235,9 +236,9 @@ type Mutation {
     deleteGasto(id: ID!): Boolean!
     createPersona(nombre: String!): Persona!
     updatePersona(id: ID!, nombre: String, activo: Boolean): Persona
-    createIngreso(monto: Float!, fecha: String!, categoriaId: ID!, personaId: ID!, recurrent: Boolean): Ingreso!
+    createIngreso(monto: Float!, fecha: String!, categoriaId: ID!, personaId: ID!, recurrent: Boolean, formaPago: String): Ingreso!
     # Edicion parcial: lo que no se manda se deja como estaba.
-    updateIngreso(id: ID!, monto: Float, fecha: String, categoriaId: ID, personaId: ID, recurrent: Boolean): Ingreso!
+    updateIngreso(id: ID!, monto: Float, fecha: String, categoriaId: ID, personaId: ID, recurrent: Boolean, formaPago: String): Ingreso!
     deleteIngreso(id: ID!): Boolean!
     createAhorro(monto: Float!, fecha: String!, personaId: ID, descripcion: String): Ahorro!
     deleteAhorro(id: ID!): Boolean!

@@ -64,7 +64,7 @@ class PeriodoServiceTest {
     @DisplayName("el cierre automatico arranca desde hoy y despues cierra cada periodo una sola vez")
     void cierreAutomatico() {
         periodoService.configurar(4, true, LocalDate.of(2026, 11, 3)); // periodo actual: octubre
-        ingresoService.createIngreso(4_000_000.0, LocalDate.of(2026, 10, 4), null, null, true);
+        ingresoService.createIngreso(4_000_000.0, LocalDate.of(2026, 10, 4), null, null, true, null);
 
         assertThat(cierreService.cerrarPendientes(LocalDate.of(2026, 11, 3))).isZero();
         assertThat(cierreService.cerrarPendientes(LocalDate.of(2026, 11, 4))).isEqualTo(1);

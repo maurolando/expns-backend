@@ -324,7 +324,7 @@ class ReglaPresupuestoServiceTest {
     }
 
     private void ingreso(double monto) {
-        ingresoService.createIngreso(monto, LocalDate.of(ANIO, MES, 1), null, null, true);
+        ingresoService.createIngreso(monto, LocalDate.of(ANIO, MES, 1), null, null, true, null);
     }
 
     private PartidaDistribucion partida(DistribucionRegla distribucion, String clave) {

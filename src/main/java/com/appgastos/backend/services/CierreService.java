@@ -112,7 +112,8 @@ public class CierreService {
                     nextDate,
                     i.getCategoria() != null ? i.getCategoria().getId() : null,
                     i.getPersona() != null ? i.getPersona().getId() : null,
-                    true
+                    true,
+                    i.getFormaPago()
             );
             ingresosCopiados++;
         }
