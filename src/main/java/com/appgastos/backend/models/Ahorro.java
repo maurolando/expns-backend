@@ -21,6 +21,9 @@ public class Ahorro {
 
     private String descripcion;
 
+    // #82: de qué billetera sale lo que se aparta.
+    private String formaPago;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "persona_id", nullable = true)
     private Persona persona;

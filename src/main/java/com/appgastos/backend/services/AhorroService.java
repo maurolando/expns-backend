@@ -30,7 +30,7 @@ public class AhorroService {
                 .toList();
     }
 
-    public Ahorro createAhorro(Double monto, LocalDate fecha, Long personaId, String descripcion) {
+    public Ahorro createAhorro(Double monto, LocalDate fecha, Long personaId, String descripcion, String formaPago) {
         Persona persona = personaId != null ? personaRepository.findByIdAndHogar(personaId, HogarActual.get()).orElse(null) : null;
 
         Ahorro ahorro = new Ahorro();
@@ -38,7 +38,23 @@ public class AhorroService {
         ahorro.setFecha(fecha != null ? fecha : LocalDate.now());
         ahorro.setPersona(persona);
         ahorro.setDescripcion(descripcion);
+        ahorro.setFormaPago(formaPago);
         ahorro.setHogar(HogarActual.get());
+
+        return ahorroRepository.save(ahorro);
+    }
+
+    /** Edicion parcial, como en ingresos: lo que viene en null se deja como estaba. */
+    public Ahorro updateAhorro(Long id, Double monto, LocalDate fecha, Long personaId,
+            String descripcion, String formaPago) {
+        Ahorro ahorro = ahorroRepository.findByIdAndHogar(id, HogarActual.get())
+                .orElseThrow(() -> new ValidacionException("El ahorro no existe o ya fue borrado."));
+
+        if (monto != null) ahorro.setMonto(monto);
+        if (fecha != null) ahorro.setFecha(fecha);
+        if (personaId != null) personaRepository.findByIdAndHogar(personaId, HogarActual.get()).ifPresent(ahorro::setPersona);
+        if (descripcion != null) ahorro.setDescripcion(descripcion);
+        if (formaPago != null) ahorro.setFormaPago(formaPago);
 
         return ahorroRepository.save(ahorro);
     }

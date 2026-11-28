@@ -95,7 +95,8 @@ class CierreServiceTest {
         assertThat(segundo.ingresosOmitidos()).isEqualTo(1);
 
         assertThat(gastosDelMesSiguiente()).hasSize(1);
-        assertThat(ingresosDelMesSiguiente()).hasSize(1);
+        assertThat(ingresosDelMesSiguiente()).singleElement()
+                .extracting(Ingreso::getFormaPago).isEqualTo("Transferencia");
     }
 
     @Test
@@ -162,7 +163,7 @@ class CierreServiceTest {
     }
 
     private void crearIngresoFijo(Double monto) {
-        ingresoService.createIngreso(monto, LocalDate.of(ANIO, MES, 1), categoriaId, personaId, true);
+        ingresoService.createIngreso(monto, LocalDate.of(ANIO, MES, 1), categoriaId, personaId, true, "Transferencia");
     }
 
     private List<Gasto> gastosDelMesSiguiente() {

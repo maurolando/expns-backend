@@ -34,14 +34,28 @@ public class AhorroGraphqlController {
             @Argument Double monto,
             @Argument String fecha,
             @Argument Long personaId,
-            @Argument String descripcion) {
+            @Argument String descripcion,
+            @Argument String formaPago) {
         try {
             LocalDate parsedFecha = fecha != null ? LocalDate.parse(fecha) : LocalDate.now();
-            return ahorroService.createAhorro(monto, parsedFecha, personaId, descripcion);
+            return ahorroService.createAhorro(monto, parsedFecha, personaId, descripcion, formaPago);
         } catch (Exception e) {
             System.err.println("Error en createAhorro: " + e.getMessage());
             throw new RuntimeException(e);
         }
+    }
+
+    @MutationMapping
+    public Ahorro updateAhorro(
+            @Argument Long id,
+            @Argument Double monto,
+            @Argument String fecha,
+            @Argument Long personaId,
+            @Argument String descripcion,
+            @Argument String formaPago) {
+        // La fecha viaja como String: null significa "no la cambies", no "hoy".
+        LocalDate parsedFecha = fecha != null ? LocalDate.parse(fecha) : null;
+        return ahorroService.updateAhorro(id, monto, parsedFecha, personaId, descripcion, formaPago);
     }
 
     @MutationMapping

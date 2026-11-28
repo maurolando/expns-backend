@@ -24,6 +24,9 @@ public class Ingreso {
     private Categoria categoria;
     private Boolean recurrent;
 
+    // #82: por dónde entró la plata (Efectivo, Transferencia...), con los mismos valores que Gasto.
+    private String formaPago;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "persona_id", nullable = true)
     private Persona persona;

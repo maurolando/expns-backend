@@ -38,7 +38,7 @@ class AjusteBalanceServiceTest {
     @Test
     @DisplayName("el ajuste suma o resta solo al balance de su mes")
     void ajustaElBalanceDelMes() {
-        ingresoService.createIngreso(1_000_000.0, LocalDate.of(2026, 10, 5), null, null, false);
+        ingresoService.createIngreso(1_000_000.0, LocalDate.of(2026, 10, 5), null, null, false, null);
         service.createAjuste(50_000.0, LocalDate.of(2026, 10, 10), "Efectivo encontrado");
         service.createAjuste(-20_000.0, LocalDate.of(2026, 10, 12), null);
         service.createAjuste(99_000.0, LocalDate.of(2026, 11, 2), null);
