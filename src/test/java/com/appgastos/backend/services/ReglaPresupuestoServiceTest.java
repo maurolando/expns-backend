@@ -107,7 +107,7 @@ class ReglaPresupuestoServiceTest {
         gasto(categoria("Curso de ingles", EDUCACION), 300_000, MES, true);
         gasto(categoria("Salidas", DESEOS), 400_000, MES, true);
         gasto(categoria("Varios", null), 100_000, MES, true);
-        ahorroService.createAhorro(500_000.0, LocalDate.of(ANIO, MES, 20), null, "Fondo de emergencia");
+        ahorroService.createAhorro(500_000.0, LocalDate.of(ANIO, MES, 20), null, "Fondo de emergencia", null);
 
         DistribucionRegla d = service.calcularDistribucion(MES, ANIO);
 

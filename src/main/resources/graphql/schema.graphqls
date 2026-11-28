@@ -95,6 +95,7 @@ type Ahorro {
     fecha: String!
     descripcion: String
     persona: Persona
+    formaPago: String
 }
 
 # Correccion manual del balance de un mes: positivo suma, negativo resta.
@@ -240,7 +241,7 @@ type Mutation {
     # Edicion parcial: lo que no se manda se deja como estaba.
     updateIngreso(id: ID!, monto: Float, fecha: String, categoriaId: ID, personaId: ID, recurrent: Boolean, formaPago: String): Ingreso!
     deleteIngreso(id: ID!): Boolean!
-    createAhorro(monto: Float!, fecha: String!, personaId: ID, descripcion: String): Ahorro!
+    createAhorro(monto: Float!, fecha: String!, personaId: ID, descripcion: String, formaPago: String): Ahorro!
     deleteAhorro(id: ID!): Boolean!
     createAjusteBalance(monto: Float!, fecha: String, descripcion: String): AjusteBalance!
     deleteAjusteBalance(id: ID!): Boolean!

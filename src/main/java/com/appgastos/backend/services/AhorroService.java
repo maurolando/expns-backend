@@ -30,7 +30,7 @@ public class AhorroService {
                 .toList();
     }
 
-    public Ahorro createAhorro(Double monto, LocalDate fecha, Long personaId, String descripcion) {
+    public Ahorro createAhorro(Double monto, LocalDate fecha, Long personaId, String descripcion, String formaPago) {
         Persona persona = personaId != null ? personaRepository.findByIdAndHogar(personaId, HogarActual.get()).orElse(null) : null;
 
         Ahorro ahorro = new Ahorro();
@@ -38,6 +38,7 @@ public class AhorroService {
         ahorro.setFecha(fecha != null ? fecha : LocalDate.now());
         ahorro.setPersona(persona);
         ahorro.setDescripcion(descripcion);
+        ahorro.setFormaPago(formaPago);
         ahorro.setHogar(HogarActual.get());
 
         return ahorroRepository.save(ahorro);

@@ -54,7 +54,7 @@ class SaldosPorPersonaTest {
         ingresoService.createIngreso(500_000.0, dia, cat.getId(), beto.getId(), false, null);
         gastoService.createGasto(200_000.0, cat.getId(), dia, "Super", ana.getId(), "EFECTIVO", false, true, null, false, null, null);
         gastoService.createGasto(999_000.0, cat.getId(), dia, "Sin pagar", ana.getId(), "EFECTIVO", false, false, null, false, null, null);
-        ahorroService.createAhorro(100_000.0, dia, beto.getId(), null);
+        ahorroService.createAhorro(100_000.0, dia, beto.getId(), null, null);
         Long luz = gastoService.createGasto(300_000.0, cat.getId(), dia, "Luz", ana.getId(), "EFECTIVO", false, false, null, true, null, null).getId();
         pagoCompartidoService.agregarPago(luz, ana.getId(), 100_000.0, "EFECTIVO", dia.toString());
         pagoCompartidoService.agregarPago(luz, beto.getId(), 200_000.0, "EFECTIVO", dia.toString());
