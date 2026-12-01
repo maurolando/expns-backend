@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.0](https://github.com/maurolando/expns-backend/compare/v1.10.3...v1.11.0) (2026-11-28)
+
+
+### Features
+
+* edición de ahorros (expns-frontend[#82](https://github.com/maurolando/expns-backend/issues/82)) ([9907ae3](https://github.com/maurolando/expns-backend/commit/9907ae39647ff9498922662ffdc8f1e28144e9f8))
+* forma de pago en el ahorro (expns-frontend[#82](https://github.com/maurolando/expns-backend/issues/82)) ([c4a0ce3](https://github.com/maurolando/expns-backend/commit/c4a0ce3553f23da0974a543228f8cbfaf8797958))
+* forma de pago en el ingreso (expns-frontend[#82](https://github.com/maurolando/expns-backend/issues/82)) ([8c4d48d](https://github.com/maurolando/expns-backend/commit/8c4d48d5cdac5be204d4c4c4c0088d9c320ec029))
+
 ## [1.10.3](https://github.com/maurolando/app-gastos-backend/compare/v1.10.2...v1.10.3) (2026-11-09)
 
 
