@@ -3,6 +3,7 @@ package com.appgastos.backend.controllers;
 import com.appgastos.backend.models.Ahorro;
 import com.appgastos.backend.services.AhorroService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.graphql.data.ArgumentValue;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
@@ -35,10 +36,11 @@ public class AhorroGraphqlController {
             @Argument String fecha,
             @Argument Long personaId,
             @Argument String descripcion,
-            @Argument String formaPago) {
+            @Argument String formaPago,
+            @Argument Long metaId) {
         try {
             LocalDate parsedFecha = fecha != null ? LocalDate.parse(fecha) : LocalDate.now();
-            return ahorroService.createAhorro(monto, parsedFecha, personaId, descripcion, formaPago);
+            return ahorroService.createAhorro(monto, parsedFecha, personaId, descripcion, formaPago, metaId);
         } catch (Exception e) {
             System.err.println("Error en createAhorro: " + e.getMessage());
             throw new RuntimeException(e);
@@ -52,10 +54,11 @@ public class AhorroGraphqlController {
             @Argument String fecha,
             @Argument Long personaId,
             @Argument String descripcion,
-            @Argument String formaPago) {
+            @Argument String formaPago,
+            ArgumentValue<Long> metaId) {
         // La fecha viaja como String: null significa "no la cambies", no "hoy".
         LocalDate parsedFecha = fecha != null ? LocalDate.parse(fecha) : null;
-        return ahorroService.updateAhorro(id, monto, parsedFecha, personaId, descripcion, formaPago);
+        return ahorroService.updateAhorro(id, monto, parsedFecha, personaId, descripcion, formaPago, metaId);
     }
 
     @MutationMapping

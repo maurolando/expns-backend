@@ -96,6 +96,21 @@ type Ahorro {
     descripcion: String
     persona: Persona
     formaPago: String
+    meta: MetaAhorro
+}
+
+type MetaAhorro {
+    id: ID!
+    nombre: String!
+}
+
+# Meta con lo ahorrado en todos los meses. Sin fechaLimite no tiene plazo.
+type ProgresoMeta {
+    id: ID!
+    nombre: String!
+    monto: Float!
+    fechaLimite: String
+    ahorrado: Float!
 }
 
 # Correccion manual del balance de un mes: positivo suma, negativo resta.
@@ -187,6 +202,7 @@ type Query {
     getAllPersonas: [Persona]!
     getAllIngresos(mes: Int, anio: Int): [Ingreso]!
     getAllAhorros(mes: Int, anio: Int): [Ahorro]!
+    getMetasAhorro: [ProgresoMeta!]!
     getGlobalBalance(mes: Int, anio: Int): Float!
     getAjustesBalance(mes: Int, anio: Int): [AjusteBalance]!
     getAllCategorias(tipo: String): [Categoria]!
@@ -241,10 +257,14 @@ type Mutation {
     # Edicion parcial: lo que no se manda se deja como estaba.
     updateIngreso(id: ID!, monto: Float, fecha: String, categoriaId: ID, personaId: ID, recurrent: Boolean, formaPago: String): Ingreso!
     deleteIngreso(id: ID!): Boolean!
-    createAhorro(monto: Float!, fecha: String!, personaId: ID, descripcion: String, formaPago: String): Ahorro!
-    # Edicion parcial: lo que no se manda se deja como estaba.
-    updateAhorro(id: ID!, monto: Float, fecha: String, personaId: ID, descripcion: String, formaPago: String): Ahorro!
+    createAhorro(monto: Float!, fecha: String!, personaId: ID, descripcion: String, formaPago: String, metaId: ID): Ahorro!
+    # Edicion parcial: lo que no se manda se deja como estaba. metaId en null quita la meta.
+    updateAhorro(id: ID!, monto: Float, fecha: String, personaId: ID, descripcion: String, formaPago: String, metaId: ID): Ahorro!
     deleteAhorro(id: ID!): Boolean!
+    # Sin id crea; con id reemplaza los datos de la meta.
+    guardarMetaAhorro(id: ID, nombre: String!, monto: Float!, fechaLimite: String): Boolean!
+    # Los ahorros de la meta no se borran: quedan sin meta.
+    deleteMetaAhorro(id: ID!): Boolean!
     createAjusteBalance(monto: Float!, fecha: String, descripcion: String): AjusteBalance!
     deleteAjusteBalance(id: ID!): Boolean!
     finalizarMes(mesActual: Int!, anioActual: Int!): CierreResult!
