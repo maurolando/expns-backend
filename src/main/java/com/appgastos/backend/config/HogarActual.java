@@ -15,9 +15,13 @@ public final class HogarActual {
     private HogarActual() {}
 
     public static Hogar get() {
+        return persona().getHogar();
+    }
+
+    public static Persona persona() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth != null && auth.getPrincipal() instanceof Persona persona && persona.getHogar() != null) {
-            return persona.getHogar();
+            return persona;
         }
         // Sin hogar no hay filtro posible: mejor cortar que devolver datos de nadie (o de todos).
         throw new AccessDeniedException("No autenticado");

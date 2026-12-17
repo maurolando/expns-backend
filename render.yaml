@@ -38,3 +38,8 @@ services:
       # El plan gratuito tiene log acotado y el SQL lo llena en minutos.
       - key: SHOW_SQL
         value: "false"
+      # Avisos push: npx web-push generate-vapid-keys. Sin ellas no hay avisos.
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false

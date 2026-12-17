@@ -1,6 +1,7 @@
 package com.appgastos.backend.config;
 
 import com.appgastos.backend.repositories.PersonaRepository;
+import com.appgastos.backend.services.AvisosService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 
 @Component
@@ -34,6 +36,12 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                     var auth = new UsernamePasswordAuthenticationToken(
                             persona, null, List.of(new SimpleGrantedAuthority("ROLE_USER")));
                     SecurityContextHolder.getContext().setAuthentication(auth);
+
+                    // Una escritura por dia y persona; de aca sale el aviso de inactividad.
+                    LocalDate hoy = LocalDate.now(AvisosService.ZONA);
+                    if (!hoy.equals(persona.getUltimoIngreso())) {
+                        personaRepository.anotarIngreso(personaId, hoy);
+                    }
                 });
             }
         }
