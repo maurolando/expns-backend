@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.12.0](https://github.com/maurolando/expns-backend/compare/v1.11.0...v1.12.0) (2026-12-17)
+
+
+### Features
+
+* avisos push de vencimientos, reporte e inactividad (expns-frontend[#102](https://github.com/maurolando/expns-backend/issues/102)) ([30ff0a0](https://github.com/maurolando/expns-backend/commit/30ff0a0686c1d19e5d48ab3ab9eca654f692e76d))
+* metas de ahorro a corto y largo plazo (expns-frontend[#103](https://github.com/maurolando/expns-backend/issues/103)) ([96206f6](https://github.com/maurolando/expns-backend/commit/96206f6290f9cfd6bd9b73e248642d202288eff2))
+
 ## [1.11.0](https://github.com/maurolando/expns-backend/compare/v1.10.3...v1.11.0) (2026-11-28)
 
 
