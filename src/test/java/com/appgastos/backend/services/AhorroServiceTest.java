@@ -8,6 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.graphql.data.ArgumentValue;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,9 +30,9 @@ class AhorroServiceTest {
     @DisplayName("editar un ahorro viejo le asigna billetera sin tocar el resto")
     void asignarBilletera() {
         SesionDePrueba.iniciar(hogarRepository, personaRepository);
-        Ahorro viejo = service.createAhorro(100_000.0, LocalDate.of(2026, 10, 3), null, "Vacaciones", null);
+        Ahorro viejo = service.createAhorro(100_000.0, LocalDate.of(2026, 10, 3), null, "Vacaciones", null, null);
 
-        Ahorro editado = service.updateAhorro(viejo.getId(), null, null, null, null, "Transferencia");
+        Ahorro editado = service.updateAhorro(viejo.getId(), null, null, null, null, "Transferencia", ArgumentValue.omitted());
 
         assertThat(editado.getFormaPago()).isEqualTo("Transferencia");
         assertThat(editado.getMonto()).isEqualTo(100_000.0);
@@ -43,7 +44,7 @@ class AhorroServiceTest {
     @DisplayName("editar un ahorro que no existe avisa con un mensaje mostrable")
     void edicionDeInexistente() {
         SesionDePrueba.iniciar(hogarRepository, personaRepository);
-        assertThatThrownBy(() -> service.updateAhorro(999_999L, 1.0, null, null, null, null))
+        assertThatThrownBy(() -> service.updateAhorro(999_999L, 1.0, null, null, null, null, ArgumentValue.omitted()))
                 .hasMessageContaining("no existe");
     }
 }

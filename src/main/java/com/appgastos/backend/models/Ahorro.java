@@ -28,6 +28,13 @@ public class Ahorro {
     @JoinColumn(name = "persona_id", nullable = true)
     private Persona persona;
 
+    /** Meta a la que aporta (expns-frontend#103); null es un ahorro suelto. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "meta_id")
+    @lombok.ToString.Exclude
+    @lombok.EqualsAndHashCode.Exclude
+    private MetaAhorro meta;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "hogar_id")
     @lombok.ToString.Exclude

@@ -6,6 +6,7 @@ import com.appgastos.backend.models.Persona;
 import com.appgastos.backend.repositories.AhorroRepository;
 import com.appgastos.backend.repositories.PersonaRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.graphql.data.ArgumentValue;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -18,6 +19,7 @@ public class AhorroService {
 
     private final AhorroRepository ahorroRepository;
     private final PersonaRepository personaRepository;
+    private final MetaAhorroService metaService;
 
     public List<Ahorro> getAllAhorros(Integer mes, Integer anio) {
         List<Ahorro> all = ahorroRepository.findByHogar(HogarActual.get());
@@ -30,7 +32,7 @@ public class AhorroService {
                 .toList();
     }
 
-    public Ahorro createAhorro(Double monto, LocalDate fecha, Long personaId, String descripcion, String formaPago) {
+    public Ahorro createAhorro(Double monto, LocalDate fecha, Long personaId, String descripcion, String formaPago, Long metaId) {
         Persona persona = personaId != null ? personaRepository.findByIdAndHogar(personaId, HogarActual.get()).orElse(null) : null;
 
         Ahorro ahorro = new Ahorro();
@@ -39,14 +41,15 @@ public class AhorroService {
         ahorro.setPersona(persona);
         ahorro.setDescripcion(descripcion);
         ahorro.setFormaPago(formaPago);
+        ahorro.setMeta(metaId != null ? metaService.buscar(metaId) : null);
         ahorro.setHogar(HogarActual.get());
 
         return ahorroRepository.save(ahorro);
     }
 
-    /** Edicion parcial, como en ingresos: lo que viene en null se deja como estaba. */
+    /** Edicion parcial, como en ingresos: lo que viene en null se deja como estaba. La meta se puede quitar: null explicito la borra. */
     public Ahorro updateAhorro(Long id, Double monto, LocalDate fecha, Long personaId,
-            String descripcion, String formaPago) {
+            String descripcion, String formaPago, ArgumentValue<Long> metaId) {
         Ahorro ahorro = ahorroRepository.findByIdAndHogar(id, HogarActual.get())
                 .orElseThrow(() -> new ValidacionException("El ahorro no existe o ya fue borrado."));
 
@@ -55,6 +58,7 @@ public class AhorroService {
         if (personaId != null) personaRepository.findByIdAndHogar(personaId, HogarActual.get()).ifPresent(ahorro::setPersona);
         if (descripcion != null) ahorro.setDescripcion(descripcion);
         if (formaPago != null) ahorro.setFormaPago(formaPago);
+        if (!metaId.isOmitted()) ahorro.setMeta(metaId.value() != null ? metaService.buscar(metaId.value()) : null);
 
         return ahorroRepository.save(ahorro);
     }

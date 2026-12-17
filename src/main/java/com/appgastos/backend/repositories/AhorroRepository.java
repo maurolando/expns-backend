@@ -2,6 +2,7 @@ package com.appgastos.backend.repositories;
 
 import com.appgastos.backend.models.Hogar;
 import com.appgastos.backend.models.Ahorro;
+import com.appgastos.backend.models.MetaAhorro;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -13,5 +14,6 @@ public interface AhorroRepository extends JpaRepository<Ahorro, Long> {
 
     List<Ahorro> findByHogar(Hogar hogar);
     Optional<Ahorro> findByIdAndHogar(Long id, Hogar hogar);
+    List<Ahorro> findByMeta(MetaAhorro meta);
     void deleteByHogar(Hogar hogar);
 }
