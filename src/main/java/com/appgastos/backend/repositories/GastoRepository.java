@@ -2,6 +2,7 @@ package com.appgastos.backend.repositories;
 
 import com.appgastos.backend.models.Hogar;
 import com.appgastos.backend.models.Gasto;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -11,6 +12,8 @@ import java.util.Optional;
 @Repository
 public interface GastoRepository extends JpaRepository<Gasto, Long> {
 
+    /** Trae las relaciones en la misma consulta: cada una aparte cuesta un viaje de ~150 ms a Supabase. */
+    @EntityGraph(attributePaths = {"categoria", "persona", "pagosCompartidos.persona"})
     List<Gasto> findByHogar(Hogar hogar);
     Optional<Gasto> findByIdAndHogar(Long id, Hogar hogar);
 }

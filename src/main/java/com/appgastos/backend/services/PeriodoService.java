@@ -32,8 +32,9 @@ public class PeriodoService {
                 .orElseThrow(() -> new ValidacionException("El hogar no existe."));
     }
 
+    /** Del hogar que JwtAuthFilter leyo en este mismo pedido, sin volver a la base. */
     public int diaInicio() {
-        return diaInicio(hogar());
+        return diaInicio(HogarActual.get());
     }
 
     public static int diaInicio(Hogar hogar) {
