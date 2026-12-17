@@ -32,7 +32,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             String token = header.substring(7);
             Long personaId = jwtService.validateAndGetPersonaId(token);
             if (personaId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                personaRepository.findById(personaId).ifPresent(persona -> {
+                personaRepository.findConHogarById(personaId).ifPresent(persona -> {
                     var auth = new UsernamePasswordAuthenticationToken(
                             persona, null, List.of(new SimpleGrantedAuthority("ROLE_USER")));
                     SecurityContextHolder.getContext().setAuthentication(auth);
