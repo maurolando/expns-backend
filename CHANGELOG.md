@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.1](https://github.com/maurolando/expns-backend/compare/v1.12.0...v1.12.1) (2026-12-17)
+
+
+### Performance Improvements
+
+* traer relaciones y hogar en la misma consulta ([334cbaa](https://github.com/maurolando/expns-backend/commit/334cbaa46ccac287b7fa2741e40f061b970bc080))
+
 ## [1.12.0](https://github.com/maurolando/expns-backend/compare/v1.11.0...v1.12.0) (2026-12-17)
 
 
