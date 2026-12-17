@@ -203,6 +203,7 @@ type Query {
     # Estado de la compra en cuotas a la que pertenece este gasto.
     getResumenCuotas(gastoId: ID!): ResumenCuotas!
     getConfigHogar: ConfigHogar!
+    getConfigAvisos: ConfigAvisos!
     # Compras en cuotas a las que les falta pagar algo (#58).
     getCuotasPendientes: [ResumenCuotas!]!
     # Saldo del mes de cada persona del hogar (#59).
@@ -231,7 +232,18 @@ type ResumenCuotas {
     cuotas: [Gasto!]!
 }
 
+# Avisos push de la persona logueada. Sin clavePublica el servidor no puede enviarlos.
+type ConfigAvisos {
+    clavePublica: String
+    vencimientos: Boolean!
+    reporte: Boolean!
+    inactividad: Boolean!
+}
+
 type Mutation {
+    setConfigAvisos(vencimientos: Boolean!, reporte: Boolean!, inactividad: Boolean!): ConfigAvisos!
+    # Registra este navegador y le manda un aviso de prueba la primera vez.
+    suscribirPush(endpoint: String!, p256dh: String!, auth: String!): Boolean!
     createGasto(amount: Float!, categoriaId: ID!, date: String!, description: String, personaId: ID!, formaPago: String, recurrent: Boolean, pagado: Boolean, fechaVencimiento: String, esCompartido: Boolean, cuotaActual: Int, cuotasTotales: Int): Gasto!
     updateGasto(id: ID!, amount: Float, categoriaId: ID, date: String, description: String, personaId: ID, formaPago: String, recurrent: Boolean, pagado: Boolean, fechaVencimiento: String, esCompartido: Boolean, cuotaActual: Int, cuotasTotales: Int): Gasto!
     deleteGasto(id: ID!): Boolean!
